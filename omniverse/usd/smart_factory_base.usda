@@ -1,0 +1,149 @@
+#usda 1.0
+(
+    doc = "OmniForge AI Intelligent Smart Factory — Base OpenUSD Digital Twin Stage (NVIDIA Omniverse & Isaac Sim compatible)"
+    defaultPrim = "World"
+    upAxis = "Y"
+    metersPerUnit = 1.0
+    subLayers = [
+        @./live_state.usda@
+    ]
+)
+
+def Xform "World"
+{
+    def Scope "Looks"
+    {
+        def Material "IndustrialChassisMat"
+        {
+            token outputs:surface.connect = </World/Looks/IndustrialChassisMat/Shader.outputs:surface>
+            def Shader "Shader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.18, 0.24, 0.33)
+                float inputs:metallic = 0.6
+                float inputs:roughness = 0.35
+                token outputs:surface
+            }
+        }
+    }
+
+    def Xform "SmartFactory" (
+        kind = "assembly"
+        doc = "Two-line discrete manufacturing facility orchestrated by OmniForge AI Agents"
+    )
+    {
+        def Mesh "FactoryFloor"
+        {
+            float3[] extent = [(-17, 0, -11), (17, 0, 11)]
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            point3f[] points = [(-17, 0, -11), (17, 0, -11), (17, 0, 11), (-17, 0, 11)]
+            color3f[] primvars:displayColor = [(0.05, 0.08, 0.13)]
+        }
+
+        def Xform "LineA" (
+            doc = "Precision Machining, Robotic Welding & Optical Inspection Line"
+        )
+        {
+            def Cube "CNC_Mill_01" (
+                doc = "5-Axis CNC Milling Center (Asset ID: CNC-01)"
+            )
+            {
+                double size = 2.0
+                double3 xformOp:translate = (-5.5, 1.0, -3.2)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+                custom string factory:machineId = "CNC-01"
+                custom string factory:machineType = "cnc_mill"
+                custom string factory:status = "HEALTHY"
+                color3f[] primvars:displayColor = [(0.06, 0.78, 0.45)]
+            }
+
+            def Xform "Welding_Robot_01" (
+                doc = "6-Axis Articulated Welding Robot (Asset ID: ROB-01) — Isaac Sim ArticulationRoot ready"
+                prepend apiSchemas = ["PhysicsArticulationRootAPI"]
+            )
+            {
+                double3 xformOp:translate = (0.0, 0.0, -3.2)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+                custom string factory:machineId = "ROB-01"
+                custom string factory:machineType = "robot_arm"
+                custom string factory:status = "HEALTHY"
+                custom string isaac:safetyStandard = "ISO-10218-1"
+                color3f[] primvars:displayColor = [(0.06, 0.78, 0.45)]
+
+                def Cylinder "BasePedestal"
+                {
+                    double height = 0.6
+                    double radius = 0.65
+                    double3 xformOp:translate = (0.0, 0.3, 0.0)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "LowerArmLink"
+                {
+                    double size = 1.1
+                    double3 xformOp:translate = (0.0, 1.25, 0.0)
+                    double3 xformOp:scale = (0.28, 1.2, 0.28)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+            }
+
+            def Cube "AOI_Scanner_01" (
+                doc = "Automated Optical Inspection Vision Gantry (Asset ID: AOI-01)"
+            )
+            {
+                double size = 2.0
+                double3 xformOp:translate = (5.5, 1.0, -3.2)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+                custom string factory:machineId = "AOI-01"
+                custom string factory:machineType = "aoi_scanner"
+                custom string factory:status = "HEALTHY"
+                color3f[] primvars:displayColor = [(0.06, 0.78, 0.45)]
+            }
+        }
+
+        def Xform "LineB" (
+            doc = "Hydraulic Forming, Thermal Curing & Smart Conveyance Line"
+        )
+        {
+            def Cube "Hydraulic_Press_01" (
+                doc = "Hydraulic Stamping Press (Asset ID: PRS-01)"
+            )
+            {
+                double size = 2.1
+                double3 xformOp:translate = (-5.5, 1.05, 3.2)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+                custom string factory:machineId = "PRS-01"
+                custom string factory:machineType = "hydraulic_press"
+                custom string factory:status = "HEALTHY"
+                color3f[] primvars:displayColor = [(0.06, 0.78, 0.45)]
+            }
+
+            def Cube "Thermal_Oven_01" (
+                doc = "Thermal Curing Tunnel Oven (Asset ID: OVN-01)"
+            )
+            {
+                double size = 2.2
+                double3 xformOp:translate = (0.0, 1.1, 3.2)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+                custom string factory:machineId = "OVN-01"
+                custom string factory:machineType = "thermal_oven"
+                custom string factory:status = "HEALTHY"
+                color3f[] primvars:displayColor = [(0.06, 0.78, 0.45)]
+            }
+
+            def Cube "Conveyor_Drive_01" (
+                doc = "Smart Conveyor VFD Drive Unit (Asset ID: CNV-01)"
+            )
+            {
+                double size = 1.6
+                double3 xformOp:translate = (5.5, 0.8, 3.2)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+                custom string factory:machineId = "CNV-01"
+                custom string factory:machineType = "conveyor_drive"
+                custom string factory:status = "HEALTHY"
+                color3f[] primvars:displayColor = [(0.06, 0.78, 0.45)]
+            }
+        }
+    }
+}

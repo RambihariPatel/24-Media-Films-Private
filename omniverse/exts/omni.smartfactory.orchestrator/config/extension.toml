@@ -1,0 +1,14 @@
+[package]
+version = "1.0.0"
+title = "OmniForge AI Smart Factory Orchestrator Connector"
+description = "Synchronizes live telemetry, anomaly alerts, and multi-agent corrective actions from the OmniForge AI FastAPI backend onto OpenUSD prims in NVIDIA Omniverse USD Composer / Isaac Sim."
+category = "Digital Twin"
+authors = ["OmniForge AI"]
+keywords = ["omniverse", "openusd", "agentic-ai", "smart-factory", "digital-twin", "nvidia-nim"]
+
+[dependencies]
+"omni.kit.uiapp" = {}
+"omni.usd" = {}
+
+[[python.module]]
+name = "omni.smartfactory.orchestrator"

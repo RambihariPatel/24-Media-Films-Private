@@ -1,0 +1,138 @@
+#usda 1.0
+(
+    doc = "OmniForge AI Live Digital Twin State Sublayer (NVIDIA Omniverse OpenUSD)"
+    defaultPrim = "World"
+    upAxis = "Y"
+    metersPerUnit = 1.0
+    customLayerData = {
+        string orchestrator = "OmniForge-Agentic-Orchestrator-v1"
+        int revision = 1
+        string updatedAt = "2026-12-18T17:09:48.967879+00:00"
+    }
+)
+
+over "World"
+{
+    over "SmartFactory"
+    {
+        over "LineA"
+        {
+            over "CNC_Mill_01" (
+                doc = "Live AI Orchestrator state for CNC-01 (5-Axis CNC Milling Center)"
+            )
+            {
+                custom string factory:machineId = "CNC-01"
+                custom string factory:status = "HEALTHY"
+                custom string factory:activeFault = "NONE"
+                custom string factory:activeAction = "NOMINAL_OPERATION"
+                custom float factory:temperatureC = 58.00
+                custom float factory:vibrationMms = 1.90
+                custom float factory:powerKw = 16.50
+                custom float factory:rpm = 8400.0
+                custom float factory:pressureBar = 6.20
+                custom float factory:defectRatePct = 0.60
+                custom float factory:healthScore = 98.0
+                custom float factory:alertBeaconIntensity = 0.15
+                color3f[] primvars:displayColor = [(0.06, 0.78, 0.45)]
+            }
+
+            over "Welding_Robot_01" (
+                doc = "Live AI Orchestrator state for ROB-01 (6-Axis Articulated Welding Robot)"
+            )
+            {
+                custom string factory:machineId = "ROB-01"
+                custom string factory:status = "HEALTHY"
+                custom string factory:activeFault = "NONE"
+                custom string factory:activeAction = "NOMINAL_OPERATION"
+                custom float factory:temperatureC = 52.00
+                custom float factory:vibrationMms = 1.60
+                custom float factory:powerKw = 14.00
+                custom float factory:rpm = 120.0
+                custom float factory:pressureBar = 5.80
+                custom float factory:defectRatePct = 0.50
+                custom float factory:healthScore = 98.0
+                custom float factory:alertBeaconIntensity = 0.15
+                color3f[] primvars:displayColor = [(0.06, 0.78, 0.45)]
+            }
+
+            over "AOI_Scanner_01" (
+                doc = "Live AI Orchestrator state for AOI-01 (Optical AOI Vision Scanner)"
+            )
+            {
+                custom string factory:machineId = "AOI-01"
+                custom string factory:status = "HEALTHY"
+                custom string factory:activeFault = "NONE"
+                custom string factory:activeAction = "NOMINAL_OPERATION"
+                custom float factory:temperatureC = 41.00
+                custom float factory:vibrationMms = 0.70
+                custom float factory:powerKw = 4.20
+                custom float factory:rpm = 0.0
+                custom float factory:pressureBar = 5.00
+                custom float factory:defectRatePct = 0.90
+                custom float factory:healthScore = 98.0
+                custom float factory:alertBeaconIntensity = 0.15
+                color3f[] primvars:displayColor = [(0.06, 0.78, 0.45)]
+            }
+        }
+
+        over "LineB"
+        {
+            over "Hydraulic_Press_01" (
+                doc = "Live AI Orchestrator state for PRS-01 (Hydraulic Stamping Press)"
+            )
+            {
+                custom string factory:machineId = "PRS-01"
+                custom string factory:status = "HEALTHY"
+                custom string factory:activeFault = "NONE"
+                custom string factory:activeAction = "NOMINAL_OPERATION"
+                custom float factory:temperatureC = 63.00
+                custom float factory:vibrationMms = 2.40
+                custom float factory:powerKw = 28.00
+                custom float factory:rpm = 48.0
+                custom float factory:pressureBar = 175.00
+                custom float factory:defectRatePct = 0.70
+                custom float factory:healthScore = 98.0
+                custom float factory:alertBeaconIntensity = 0.15
+                color3f[] primvars:displayColor = [(0.06, 0.78, 0.45)]
+            }
+
+            over "Thermal_Oven_01" (
+                doc = "Live AI Orchestrator state for OVN-01 (Thermal Curing Oven)"
+            )
+            {
+                custom string factory:machineId = "OVN-01"
+                custom string factory:status = "HEALTHY"
+                custom string factory:activeFault = "NONE"
+                custom string factory:activeAction = "NOMINAL_OPERATION"
+                custom float factory:temperatureC = 162.00
+                custom float factory:vibrationMms = 0.90
+                custom float factory:powerKw = 34.00
+                custom float factory:rpm = 1800.0
+                custom float factory:pressureBar = 5.40
+                custom float factory:defectRatePct = 0.80
+                custom float factory:healthScore = 98.0
+                custom float factory:alertBeaconIntensity = 0.15
+                color3f[] primvars:displayColor = [(0.06, 0.78, 0.45)]
+            }
+
+            over "Conveyor_Drive_01" (
+                doc = "Live AI Orchestrator state for CNV-01 (Smart Conveyor Drive Unit)"
+            )
+            {
+                custom string factory:machineId = "CNV-01"
+                custom string factory:status = "HEALTHY"
+                custom string factory:activeFault = "NONE"
+                custom string factory:activeAction = "NOMINAL_OPERATION"
+                custom float factory:temperatureC = 48.00
+                custom float factory:vibrationMms = 1.50
+                custom float factory:powerKw = 9.50
+                custom float factory:rpm = 1450.0
+                custom float factory:pressureBar = 5.20
+                custom float factory:defectRatePct = 0.40
+                custom float factory:healthScore = 98.0
+                custom float factory:alertBeaconIntensity = 0.15
+                color3f[] primvars:displayColor = [(0.06, 0.78, 0.45)]
+            }
+        }
+    }
+}
