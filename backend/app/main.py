@@ -6,11 +6,12 @@ from typing import Any, Dict, List, Set
 
 from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import PlainTextResponse
+from fastapi.responses import FileResponse, PlainTextResponse
+from fastapi.staticfiles import StaticFiles
 
 from app.agents.base import AgentEventBus
 from app.agents.orchestration_agent import ExecutionOrchestrationAgent
-from app.config import settings
+from app.config import ROOT_DIR, settings
 from app.knowledge.rag_engine import rag_engine
 from app.memory.episodic_memory import episodic_memory
 from app.models import ApprovalDecisionRequest, FaultInjectionRequest
@@ -256,3 +257,16 @@ async def websocket_endpoint(ws: WebSocket) -> None:
         ws_manager.disconnect(ws)
     except Exception:
         ws_manager.disconnect(ws)
+
+
+# Serve built React + Three.js frontend when deployed as a single container (e.g., Render / Docker)
+FRONTEND_DIST = ROOT_DIR / "frontend" / "dist"
+if (FRONTEND_DIST / "index.html").exists():
+    assets_dir = FRONTEND_DIST / "assets"
+    if assets_dir.exists():
+        app.mount("/assets", StaticFiles(directory=str(assets_dir)), name="assets")
+
+    @app.get("/", include_in_schema=False)
+    async def serve_spa_root():
+        return FileResponse(str(FRONTEND_DIST / "index.html"))
+

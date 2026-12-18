@@ -4,6 +4,9 @@
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115%2B-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![React + Three.js](https://img.shields.io/badge/React%20%2B%20Three.js-3D%20Digital%20Twin-76B900?logo=nvidia&logoColor=white)](https://threejs.org/)
 [![OpenUSD](https://img.shields.io/badge/OpenUSD-1.0%20(.usda)-76B900)](https://openusd.org/)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-76B900?logo=github)](https://rambiharipatel.github.io/24-Media-Films-Private/)
+
+> **Live Deployed Application**: [https://rambiharipatel.github.io/24-Media-Films-Private/](https://rambiharipatel.github.io/24-Media-Films-Private/) *(Also deployable as a single full-stack FastAPI + React container via [Dockerfile](Dockerfile) & [render.yaml](render.yaml))*
 
 **OmniForge AI** is a conceptual and functional multi-agent AI orchestration prototype for an **Intelligent Smart Factory** operating through an **NVIDIA Omniverse OpenUSD Digital Twin**. Built for the **Internship Technical Challenge (24 Media Films Private)**, it demonstrates four collaborating specialized AI agents powered by **NVIDIA NIM (Nemotron)**, **NVIDIA NeMo Retriever Embeddings (RAG)**, **NeMo Guardrails**, **Contextual Episodic Memory**, **Human-in-the-Loop (HITL)** governance, and **real-time OpenUSD + 3D Digital Twin synchronization**.
 

@@ -94,7 +94,9 @@ export default function ControlBar({
             <div className="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-nv-border">
               <div className="text-[10px] uppercase text-slate-400">Inference Engine</div>
               <div className="text-xs font-mono font-semibold text-nv-green">
-                {nvidiaStatus?.nim_live ? 'NVIDIA NIM LIVE' : 'NIM SIMULATOR (ZERO-KEY)'}
+                {nvidiaStatus?.nim_live
+                  ? 'NVIDIA NIM LIVE'
+                  : nvidiaStatus?.mode || 'NIM SIMULATOR (ZERO-KEY)'}
               </div>
             </div>
 
